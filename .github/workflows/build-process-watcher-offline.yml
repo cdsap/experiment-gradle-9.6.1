@@ -29,7 +29,7 @@ jobs:
       - name: Start Build Process Watcher
         uses: cdsap/build-process-watcher@main
         with:
-          remote_monitoring: "false"
+          remote_monitoring: "true"
 
       - name: Assemble debug APK
         run: ./gradlew assembleDebug
