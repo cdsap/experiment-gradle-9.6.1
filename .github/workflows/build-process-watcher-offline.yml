@@ -1,0 +1,36 @@
+name: Build Process Watcher Offline Mode
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - baseline
+
+permissions:
+  contents: read
+
+jobs:
+  assemble-debug:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Start Build Process Watcher
+        uses: cdsap/build-process-watcher@main
+        with:
+          remote_monitoring: "true"
+          export_to_bigquery: "true"
+
+      - name: Assemble debug APK
+        run: ./gradlew assembleDebug
